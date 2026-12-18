@@ -23,12 +23,24 @@ The Lispex 2 publication plan includes the language specification, embedding con
 
 ## Use Lispex 1.21.3 today
 
+Choose **one** installation route to begin. Both the native CLI and the npm CLI run source files. Choose native for the language server, bounded embedding and the native compilation and engine commands. See [Native and npm CLI](https://www.lispex.com/v1.21/en/docs/reference/cli) for the supported commands in each distribution.
+
+**npm** (Node.js 18 or later):
+
 ```sh
-npm install -g lispex@1.21.3          # Node.js 18 or later
-curl -fsSL https://www.lispex.com/install.sh | sh    # native, macOS and Linux
+npm install -g lispex@1.21.3
+lispex --version
 ```
 
-On Windows, run `irm https://www.lispex.com/install.ps1 | iex` in PowerShell. Native executables for every platform and their SHA-256 checksums are on the [download page](https://www.lispex.com/v1.21/en/downloads).
+**Native** (latest stable release, macOS or Linux):
+
+```sh
+curl -fsSL https://www.lispex.com/install.sh | sh
+```
+
+On Windows, run `irm https://www.lispex.com/install.ps1 | iex` in PowerShell. These scripts select the latest release. To select 1.21.3 explicitly, use the [v1.21.3 release assets](https://github.com/studiohaze/lispex/releases/tag/v1.21.3). Native builds are published for Linux x86_64 and aarch64, macOS Intel and Apple silicon, and Windows x86_64. Compare the downloaded executable with its SHA-256 checksum for that release before running it; the checksum identifies the downloaded bytes, not independent publisher authentication or source reproduction. The [download page](https://www.lispex.com/v1.21/en/downloads) explains the platform checks.
+
+After installation, open a new terminal and run `lispex --version`. If you installed both distributions, the command uses the first matching program on PATH; use the intended executable's path when comparing behavior.
 
 Start with [First Program](https://www.lispex.com/v1.21/en/docs/getting-started). The native executable includes a language server (`lispex lsp`), and the [CLI reference](https://www.lispex.com/v1.21/en/docs/reference/cli#connect-an-editor) shows how to connect an editor. Syntax highlighting is available for [VS Code](https://github.com/studiohaze/vscode-lispex), [Tree-sitter](https://github.com/studiohaze/tree-sitter-lispex), [highlight.js](https://github.com/studiohaze/highlightjs-lispex), [Prism](https://github.com/studiohaze/prism-studiohaze), [Pygments](https://github.com/studiohaze/pygments-topaz-lispex) and [Rouge](https://github.com/studiohaze/rouge-studiohaze).
 
